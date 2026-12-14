@@ -1,5 +1,5 @@
-# oracle_training
-Files created during the Oracle training
+# Oracle training environment
+Docker based environment to run code examples used in Oracle training courses (https://mylearn.oracle.com/ou/home).
 
 
 File structure:
