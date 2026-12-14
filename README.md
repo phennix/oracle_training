@@ -3,7 +3,7 @@ Files created during the Oracle training
 
 
 File structure:
-
+```
 training-env/
 ├── Dockerfile
 ├── docker-compose.yml
@@ -11,7 +11,7 @@ training-env/
 ├── litellm_config.yaml
 └── examples/              # Your external folder mapped into the container
     └── test_langgraph.py  # Sample script to verify everything works
-
+```
 
 
 ## Start & Verify the Environment
