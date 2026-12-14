@@ -1,6 +1,8 @@
 # Oracle training environment
 Docker based environment to run code examples used in Oracle training courses (https://mylearn.oracle.com/ou/home).
 
+In the current example configuration LLM requests are routed through litellm to local Ollama server (litellm_config.yaml).
+
 
 File structure:
 ```
