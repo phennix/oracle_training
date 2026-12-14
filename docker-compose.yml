@@ -1,0 +1,33 @@
+# Maps your external ./examples folder, forwards the HTTP and SSH ports, and links the local Ollama service.
+
+services:
+  ollama:
+    image: ollama/ollama:latest
+    container_name: local-ollama
+    volumes:
+      - ollama_models:/root/.ollama
+    ports:
+      - "11434:11434"
+    # Uncomment the block below if you have an NVIDIA GPU on Linux:
+    # deploy:
+    #   resources:
+    #     reservations:
+    #       devices:
+    #         - driver: nvidia
+    #           count: all
+    #           capabilities: [gpu]
+
+  dev-env:
+    build: .
+    container_name: langchain-dev
+    depends_on:
+      - ollama
+    ports:
+      - "2222:22"     # SSH access (host port 2222 -> container 22)
+      - "4000:4000"   # LiteLLM OpenAI-compatible API
+      - "8000:8000"   # External HTTP port for your course web apps / APIs
+    volumes:
+      - ./examples:/workspace/examples   # Mapped external code examples folder
+
+volumes:
+  ollama_models:

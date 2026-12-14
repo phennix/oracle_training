@@ -1,0 +1,12 @@
+# Note: If you already run Ollama directly on your host machine instead of Docker, change api_base to 
+# http://host.docker.internal:11434[2].
+#
+
+model_list:
+  - model_name: local-llm
+    litellm_params:
+      model: ollama_chat/llama3.2:3b
+      api_base: http://ollama:11434
+
+general_settings:
+  master_key: sk-local-dev
