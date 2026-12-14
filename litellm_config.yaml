@@ -1,5 +1,5 @@
 # Note: If you already run Ollama directly on your host machine instead of Docker, change api_base to 
-# http://host.docker.internal:11434[2].
+# http://host.docker.internal:11434
 #
 
 model_list:
